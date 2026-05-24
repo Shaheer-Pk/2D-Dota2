@@ -45,7 +45,9 @@ class Bot extends DynamicEntity{
     Vector2 BFSlastNode = null;
 
     
-
+    //Bfs Timer Declarations
+    float BFSCancelTimer;
+    final float BFSBaseTime = 2f;
 
     //Animation Declaration (Idle and dead is handled in Entity.java)   (Current animation is in entity.java because idle and dead is handled there)
     protected Animation<TextureRegion> runAnimation;
@@ -57,6 +59,8 @@ class Bot extends DynamicEntity{
     protected float attackSpeed;
     protected float attackStrength;
     protected float attackTimer;
+
+    
 
     // Constructor
     Bot (BotPreset preset, int startX, int startY){
@@ -293,7 +297,7 @@ class Bot extends DynamicEntity{
                 float dy = usedCollisionBox.y - rect.y;        // change in y axis
                 float distance = (float) Math.sqrt((dx*dx) + (dy*dy));      // distance to centre
 
-                if (distance >= 20) { // If far away skip
+                if (distance >= 100) { // If far away skip
                     continue;
                 }
 
@@ -314,7 +318,7 @@ class Bot extends DynamicEntity{
                 float dy = usedCollisionBox.y - i.currentXY.y;        // change in y axis
                 float distance = (float) Math.sqrt((dx*dx) + (dy*dy));      // distance to centre
 
-                if (distance > 20) {
+                if (distance > 100) {
                     continue;
                 }
 

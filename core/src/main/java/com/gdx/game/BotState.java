@@ -107,6 +107,7 @@ class BotChaseState implements State<Bot> {
     public void enter(Bot e){
         e.currentAnimation = e.runAnimation;
         e.BFSpath = null;
+        e.BFSCancelTimer = 0f;
     }
 
     public void update(Bot e, float delta){
@@ -190,6 +191,7 @@ class BotChaseState implements State<Bot> {
                     int gx = (int) (e.attackTarget.getCurrentPosition().x / Bot.tileSize / Bot.scale);
                     int gy = (int) (e.attackTarget.getCurrentPosition().y / Bot.tileSize / Bot.scale);
 
+                    
                     if(!e.canStand(gx,gy,true)){      //The diagonol was false before causing the slime to get stuck on bottom left corner of tower when retargeting
                         int[] tempGrid = fixGridCoords(e, e.attackTarget.getCurrentPosition().x, e.attackTarget.getCurrentPosition().y);
                         gx = tempGrid[0];
@@ -228,10 +230,12 @@ class BotChaseState implements State<Bot> {
     private int pathIndex = 0;
 
     public void moveOnPath(Bot e, float delta){
-        // If we've reached the end of the path, clear it and return
-        if(pathIndex >= e.BFSpath.size()){
+        e.BFSCancelTimer += delta;      //The only place where this timer is updated
+        // If we've reached the end of the path, OR we have exceeded the base time in which we move in BFS path clear it and return
+        if(pathIndex >= e.BFSpath.size() || e.BFSCancelTimer > e.BFSBaseTime){
             e.BFSpath = null;
             pathIndex = 0;
+            e.BFSCancelTimer = 0f;  //Reset the timer
             return;
         }
 
