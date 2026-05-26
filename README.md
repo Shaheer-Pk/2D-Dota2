@@ -1,33 +1,76 @@
-# Testing
+# 2D MOBA Game — Java / libGDX
 
-A [libGDX](https://libgdx.com/) project generated with [gdx-liftoff](https://github.com/libgdx/gdx-liftoff).
+A playable single-player MOBA-inspired 2D game built in Java using the libGDX framework.
+Developed as a second-semester OOP project at NUST by a team of 4.
 
-This project was generated with a template including simple application launchers and an `ApplicationAdapter` extension that draws libGDX logo.
+> This fork is my personal continuation of the project. Currently refactoring
+> the codebase from traditional OOP to an Entity-Component-System (ECS)
+> architecture for improved modularity and scalability.
 
-## Platforms
+---
 
-- `core`: Main module with the application logic shared by all platforms.
-- `lwjgl3`: Primary desktop platform using LWJGL3; was called 'desktop' in older docs.
+## What It Is
 
-## Gradle
+A top-down MOBA-style game where the player controls a hero unit against
+rule-based bot opponents. The game features lane-based combat, tower defense
+mechanics, and animated characters — all built from scratch using libGDX.
 
-This project uses [Gradle](https://gradle.org/) to manage dependencies.
-The Gradle wrapper was included, so you can run Gradle tasks using `gradlew.bat` or `./gradlew` commands.
-Useful Gradle tasks and flags:
+---
 
-- `--continue`: when using this flag, errors will not stop the tasks from running.
-- `--daemon`: thanks to this flag, Gradle daemon will be used to run chosen tasks.
-- `--offline`: when using this flag, cached dependency archives will be used.
-- `--refresh-dependencies`: this flag forces validation of all dependencies. Useful for snapshot versions.
-- `build`: builds sources and archives of every project.
-- `cleanEclipse`: removes Eclipse project data.
-- `cleanIdea`: removes IntelliJ project data.
-- `clean`: removes `build` folders, which store compiled classes and built archives.
-- `eclipse`: generates Eclipse project data.
-- `idea`: generates IntelliJ project data.
-- `lwjgl3:jar`: builds application's runnable jar, which can be found at `lwjgl3/build/libs`.
-- `lwjgl3:run`: starts the application.
-- `test`: runs unit tests (if any).
+## My Contributions (Original Team Repo)
 
-Note that most tasks that are not specific to a single project can be run with `name:` prefix, where the `name` should be replaced with the ID of a specific project.
-For example, `core:clean` removes `build` folder only from the `core` project.
+I was the team lead for this project and served as the integration point
+across all four subteams. My specific work:
+
+**Animation System**
+- Expanded the animation management system built on `TextureAtlas` and
+  `AssetManager` — a teammate laid the initial foundation, I built on top of it
+- Extended the HashMap-based texture caching so assets load once at startup
+  and are reused across all entities at runtime
+- Implemented state-driven animation transitions (idle, walk, attack, death)
+  for every character in the game
+
+**Tower & Game Logic**
+- Co-designed the tower subsystem with a teammate: state machine, attack logic,
+  and priority-based target selection — neither of us could have done this part alone
+- Acted as the go-between across subteams, understanding both ends of the codebase
+  well enough to help with integration decisions
+
+**Bug Fixes**
+- Handled most of the bug fixing pass at the end of the project
+
+---
+
+## Tech Stack
+
+Java · libGDX · Tiled (map editor) · TexturePacker · Gradle
+
+---
+
+## Running the Project
+
+Requires Java 21+
+
+```bash
+git clone https://github.com/Shaheer-Pk/2D-Dota2
+cd 2D-Dota2
+./gradlew lwjgl3:run
+```
+
+You can also use `./gradlew run` as a shorthand.
+
+---
+
+## Original Team Repository
+
+Full commit history and all contributors are on the
+[original shared repository](https://github.com/sdlifhails9000/semester_2_OOP_project).
+
+---
+
+## Planned: ECS Refactor
+
+The current architecture uses traditional OOP inheritance which creates tight
+coupling between systems. This fork will progressively migrate to an
+Entity-Component-System pattern to decouple game logic from rendering and
+state management.
