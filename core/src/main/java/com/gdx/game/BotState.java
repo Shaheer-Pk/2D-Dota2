@@ -257,7 +257,7 @@ class BotChaseState implements State<Bot> {
         e.targetPosition.set(pathTarget);
 
         // Check if we've reached the current path node (within tolerance)
-        if(e.currentXY.epsilonEquals(pathTarget, 2.0f)){
+        if(e.currentXY.epsilonEquals(pathTarget, 1.0f)){
             pathIndex++;
         }
 

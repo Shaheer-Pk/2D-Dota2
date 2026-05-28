@@ -156,6 +156,12 @@ abstract class Entity extends Sprite {
     public Rectangle getHitBox(){
         return this.hitBox;
     }
+    public void setHitBoxZero() {
+        this.hitBox = new Rectangle(0,0,0,0);
+    }
+    public void setCollisionBoxZero() {
+        this.collisionBox = new Rectangle(0,0,0,0);
+    }
 
     public Vector2 getCurrentPosition() {
         return currentXY;

@@ -30,11 +30,14 @@ class TowerDeadState implements State<Tower> {
     @Override
     public void enter(Tower e) {
         e.currentAnimation = e.deadAnimation;
+        e.setHitBoxZero();
+        e.setCollisionBoxZero();
     }
 
     @Override
     public void update(Tower e, float delta) {
         // Towers don't respawn, so yea...
+        
     }
 
     public void exit(Tower e) {
@@ -175,6 +178,8 @@ class WeaponDeadState implements State<Weapon> {
        //Kill the projectile completely
        e.arrow.isDead = true;
        e.arrow.attackTarget = null;
+       e.arrow.setCollisionBoxZero();
+       e.arrow.setHitBoxZero();
     }
 
     @Override
